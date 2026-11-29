@@ -394,3 +394,99 @@ function draw_pixel_center(x, y, w, h, col = draw_get_color(), alp = draw_get_al
 function input_verb_get_name(_verb) {
     return loc("menu_controls_" + string_lower(InputVerbGetExportName(_verb)))
 }
+
+/// @desc   Returns the id of the nth nearest instance of an object to a given point or noone if none is found.
+/// @param  {real}      _x           test point x-coordinate
+/// @param  {real}      _y           test point y-coordinate
+/// @param  {object}    object      object index (or all)
+/// @param  {real}      n           proximity
+/// @return {instance}  object instance id
+/// GMLscripts.com/license
+function instance_nth_nearest(_x, _y, objects_array, n)
+{
+	if objects_array == [] return noone
+    n = clamp(array_length(objects_array) - 1, 1, n);
+    var list = ds_priority_create();
+    var nearest = noone;
+	for (var i = 0; i < array_length(objects_array); ++i) {
+		with objects_array[i] ds_priority_add(list, id, distance_to_point(_x, _y));
+	}
+    repeat (n) nearest = ds_priority_delete_min(list);
+    ds_priority_destroy(list);
+    return nearest;
+}
+
+///@desc	Generate tile sprite
+function __generate_tile_sprite(tile_layer = "Tiles_1", remove_original_tile = true, layer_make_invisible = false, match_layer_depth = true){
+    draw_set_colour(c_white);
+    var _cell_x = floor(x / 20);
+    var _cell_y = floor(y / 20);
+    
+    if (layer_exists(tile_layer)) and (sprite_width > 0) and (sprite_height > 0) {
+    
+        var _tilemap = layer_tilemap_get_id(tile_layer);
+        var _tileset = tilemap_get_tileset(_tilemap);
+        
+        var _tempsurf = surface_create(sprite_width, sprite_height);
+        
+        surface_set_target(_tempsurf);
+        draw_clear_alpha(0, 0);
+        
+        for (var i = 0; i < image_xscale; i++) {
+            for (var j = 0; j < image_yscale; j++) {
+                var _tile_data = tilemap_get(_tilemap, _cell_x + i, _cell_y + j);
+                draw_tile(_tileset, _tile_data, 0, (i) * 20, (j) * 20);
+                if (remove_original_tile)
+                    tilemap_set(_tilemap, 0, _cell_x + i, _cell_y + j);
+            }
+        }
+        
+        surface_reset_target();
+        
+		var _get_origin_xoffset = sprite_get_xoffset(sprite_index)
+		var _get_origin_yoffset = sprite_get_yoffset(sprite_index)
+        sprite_index = sprite_create_from_surface(_tempsurf, 0, 0, sprite_width, sprite_height, false, false, _get_origin_xoffset, _get_origin_yoffset);
+        
+        surface_free(_tempsurf);
+        
+        image_xscale = 1;
+        image_yscale = 1;
+		
+		//
+		
+		if (layer_make_invisible)
+		    layer_set_visible(tile_layer, false);
+    
+		if (match_layer_depth)
+		    depth = layer_get_depth(layer_get_id(tile_layer));
+		
+		return [sprite_index, depth, x, y, image_xscale, image_yscale, sprite_width, sprite_height]
+    } else {
+        show_debug_message($"[{object_get_name(object_index)}]: {tile_layer} is not a valid tile layer.");
+		return 0
+    }
+}
+
+///@desc string_replace(), but, many
+///	string    -     String to be copied
+///	array     -     [substring, newstring]
+///	array     -     [substring, newstring]
+///	...
+function string_replace_many() {
+	var str = argument[0]
+	if argument_count > 1 for (var i = 1; i < argument_count; i ++) {
+		str = string_replace(str, argument[i][0], argument[i][1]);
+	}
+	return str
+}
+
+///@desc lerp() but it snaps to the second value if under a certain range
+///@param {real} a The first value.
+///@param {real} b The second value.
+///@param {real} amt The amount to interpolate.
+///@param {real} r The range that the return should snap to the second value at.
+function lerp_snap(a, b, amt, r=0.1){
+	if a == b return b;
+	else if (a >= b-r && a <= b+r) return b;
+	else return lerp(a, b, amt);
+}
