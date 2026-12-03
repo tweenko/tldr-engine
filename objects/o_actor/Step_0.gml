@@ -19,6 +19,9 @@ if !init
 if is_player && check_canmove {
 	event_user(3) // Player interactions event
 }
+else if is_player {
+	moving = false
+}
 
 // if i am a follower and i am following the leader
 else if follow && is_follower && instance_exists(follow_target) && !hitstopped{
