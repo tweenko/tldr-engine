@@ -28,11 +28,11 @@
     "item_key_petal_feather": {
         "en": {
             "name": "PetalFeather",
-            "desc": ["A petal which makes you light as a feather.", "Allows the use of MYSTERIOUS STATUES."]
+            "desc": ["A petal which makes you light as a feather.\nAllows the use of MYSTERIOUS STATUES.", "--"]
         },
         "ja": {
             "name": "ペタルフェザー",
-            "desc": ["持つと体が羽根のように軽くなる花びら。", "「ナゾの像」を使えるようになる。"]
+            "desc": ["持つと体が羽根のように軽くなる花びら。\n「ナゾの像」を使えるようになる。", "--"]
         }
     }
 }
