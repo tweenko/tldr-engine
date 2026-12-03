@@ -29,9 +29,28 @@ global.menu_page = 0
 global.player_moveable_global = true
 global.border_mode = BORDER_MODE.OFF
 global.console_enabled = true
+
+global.always_allow_climbing = false
+global.always_allow_platswapping = false
+global.array_of_items_that_grant_climbing = [item_key_claimbclaws]
+global.array_of_items_that_grant_platswapping = [item_key_petalfeather]
 global.climbing_enabled = function() {
-    return item_inventory_contains(item_key_claimbclaws);
+	var has_item = false
+	for (var i = 0; i < array_length(global.array_of_items_that_grant_climbing); i ++) {
+		if item_inventory_contains(global.array_of_items_that_grant_climbing[i])
+			has_item = true;
+	}
+    return (has_item or global.always_allow_climbing);
 }
+global.platswapping_enabled = function() {
+	var has_item = false
+	for (var i = 0; i < array_length(global.array_of_items_that_grant_platswapping); i ++) {
+		if item_inventory_contains(global.array_of_items_that_grant_platswapping[i])
+			has_item = true;
+	}
+    return (has_item or global.always_allow_platswapping);
+}
+global.allow_climbing_and_sliding_while_platforming = false
 
 global.party_limit = 3 // set to undefined for unlimited party members
 global.slide_speed = 5

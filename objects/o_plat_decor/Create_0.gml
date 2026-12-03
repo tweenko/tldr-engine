@@ -6,14 +6,32 @@ actnodes_alpha = 1
 
 wall_parent = undefined
 
+hitstop_timer = 0
+
 // Automatically set wall parent
 call_later(1, time_source_units_frames, function(){
 	if instance_exists(wall_parent_override)
 		wall_parent = wall_parent_override;
 	else if auto_get_wall_parent and !instance_exists(wall_parent) {
 		var t = noone
-		for (var i=0; i<=200 and t==noone; i+=1) {
-			var c = collision_point(x, y+i, o_plat_wall, true, true); if c and !c.decor_should_not_pick_me {t = c}
+		for (var i=0; i<=300 and t==noone; i+=2) {
+			var _list = ds_list_create();
+			var _num = collision_point_list(x, y+i, o_plat_wall, true, true, _list, false);
+			if (_num > 0){
+			    for (var j = 0; j < _num; ++j){
+					var c = _list[| j]
+					if c
+					and !c.decor_should_not_pick_me
+					and (y <= c.y or !autowallparent_y_must_be_below_my_y) {
+						t = c
+						i = infinity
+						j = infinity
+					}
+			    }
+			}
+			ds_list_destroy(_list);
+			//var af = afterimage(0) //debug
+			//af.y = y+i
 		}
 		if !instance_exists(t)
 			show_debug_message("No wall_parent could be found for "+string(id)+".");

@@ -19,6 +19,17 @@ if ontop {
 }
 image_index = floor(clamp(stepon, 0, 2))
 
+if stepon > stepon_previous
+	stepon_actual_time++
+else
+	stepon_actual_time = 0
+	
+if stepon_actual_time == 1 { //This fixes an issue when jumping up to Ralsei while he's at a certain height from the ground
+	l.pf_forceY = -2
+}
+
+stepon_previous = stepon
+
 if instance_exists(head) {
 	head.x = x;
 	head.y = y - (image_index == 0 ? 4 : (image_index == 1 ? 2 : 0));

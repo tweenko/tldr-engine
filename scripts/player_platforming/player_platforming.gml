@@ -1,5 +1,4 @@
 global.platforming_perspective = 0
-global.allow_use_platswap_statue = true
 global.plataction_fade = 0
 global.allow_open_plataction = true
 
@@ -155,7 +154,7 @@ function player_platforming_execute(){
 		if variable_instance_exists(inst, "collide") and inst.collide and !inst.use_pulpit_collision
             array_push(player_array_collisions, inst);
 	} 
-	var ceilded = collision_rectangle(bbox_left, y-pf_ceil_clearance, bbox_right, bbox_bottom-2, player_array_collisions, true, true)
+	var ceilded = collision_rectangle(bbox_left + 1, y-pf_ceil_clearance, bbox_right - 1, bbox_bottom - 2, player_array_collisions, true, true)
 	for (var i = 0; i < instance_number(o_plat_wall); ++i) {
 		var inst = instance_find(o_plat_wall, i);
 		if variable_instance_exists(inst, "collide") and inst.collide and !array_contains(player_array_collisions, inst)
@@ -359,8 +358,9 @@ function player_platforming_execute(){
 		}
 	
 		var release_jump = false;
-		if ceilded
-		or (!keyJump and pf_airtime >= pf__coyotetimemax)
+		
+		if (!keyJump and pf_airtime >= pf__coyotetimemax)
+		or ceilded
 		{
 	        release_jump = true; 
 	        pf_airtime = max(pf_airtime, pf__coyotetimemax);
@@ -463,6 +463,7 @@ function player_platforming_execute(){
 	
 	// downcrouch-activating
 	if pf_downcrouch_cooldown == 0
+	and global.allow_climbing_and_sliding_while_platforming
 	and grounded
 	and InputCheck(INPUT_VERB.DOWN) {
 		var checkarray = [o_trigger_slide];
@@ -576,7 +577,11 @@ function player_platforming_execute(){
 		pf_grounded_time = -1;
 		
 	// Plataction
-	if !sliding and global.allow_open_plataction and InputPressed(INPUT_VERB.SPECIAL) {
+	if !sliding
+	and !variable_instance_exists(self, "___warping")
+	and global.allow_open_plataction
+	and InputPressed(INPUT_VERB.SPECIAL)
+	{
 		audio_play(snd_spearrise);
 		instance_create(o_ui_plat_action);
 	}
@@ -721,14 +726,11 @@ function actor_platforming_combat_npointex(_sprite, _hbxsprite, _fgsprite, _npoi
 						audio_play(pf_impact_sfx);
 					}
 					if try_hit_stop > 0 {
-						for (var h = 0; h < array_length(global.HITSTOP_OBJECTS); h ++) {
-							if instance_exists(global.HITSTOP_OBJECTS[h]) and variable_instance_exists(global.HITSTOP_OBJECTS[h], "hitstop_timer")
-								global.HITSTOP_OBJECTS[h].hitstop_timer = try_hit_stop;
-						}
+						___hitstop_timer_annex(try_hit_stop);
 					}
 				}
 				
-				var inst_linger = instance_create(o_eff_plat_slash_linger, -999, -999, DEPTH_PLATFORMER.SLASH);
+				var inst_linger = instance_create(o_eff_plat_slash_linger, -999, -999, -4000);
                 inst_linger.target = id;
                 inst_linger.sprite_index = _fgsprite;
                 inst_linger.image_xscale = image_xscale;

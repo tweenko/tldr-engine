@@ -416,30 +416,82 @@ function instance_nth_nearest(_x, _y, objects_array, n)
     return nearest;
 }
 
-///@desc	Generate tile sprite
-function __generate_tile_sprite(tile_layer = "Tiles_1", remove_original_tile = true, layer_make_invisible = false, match_layer_depth = true){
+///@desc	Generate sprite from given tile and asset layers. Note: Sprite won't generate if empty!
+function __generate_sprite_from_layers(given_layers, remove_original_tile = true, layer_make_invisible = false, match_layer_depth = true, sprite_elements_make_invisible = true){
     draw_set_colour(c_white);
     var _cell_x = floor(x / 20);
     var _cell_y = floor(y / 20);
-    
-    if (layer_exists(tile_layer)) and (sprite_width > 0) and (sprite_height > 0) {
-    
-        var _tilemap = layer_tilemap_get_id(tile_layer);
-        var _tileset = tilemap_get_tileset(_tilemap);
-        
+	
+	if !is_array(given_layers)
+		given_layers = [given_layers]
+	
+	for (var t = 0; t < array_length(given_layers); t++) {
+		if !layer_exists(given_layers[t])
+			array_delete(given_layers, t, 1);
+	}
+	
+	if array_length(given_layers) == 0 {
+        show_debug_message($"[{object_get_name(object_index)}]: {given_layers} does not contain a valid tile or asset layer.");
+		return 0
+	}
+    else if (sprite_width > 0) and (sprite_height > 0) {
+		
         var _tempsurf = surface_create(sprite_width, sprite_height);
         
         surface_set_target(_tempsurf);
         draw_clear_alpha(0, 0);
         
-        for (var i = 0; i < image_xscale; i++) {
-            for (var j = 0; j < image_yscale; j++) {
-                var _tile_data = tilemap_get(_tilemap, _cell_x + i, _cell_y + j);
-                draw_tile(_tileset, _tile_data, 0, (i) * 20, (j) * 20);
-                if (remove_original_tile)
-                    tilemap_set(_tilemap, 0, _cell_x + i, _cell_y + j);
-            }
-        }
+		for (var t = 0; t < array_length(given_layers); t++) {
+			if !layer_exists(given_layers[t])
+				continue
+			
+			var _layer = layer_get_id(given_layers[t])
+			var _elements = layer_get_all_elements(_layer)
+			
+			if array_length(_elements) > 0 {
+				
+				if layer_get_element_type(_elements[0]) == layerelementtype_tilemap {
+			        var _tilemap = layer_tilemap_get_id(given_layers[t])
+			        var _tileset = tilemap_get_tileset(layer_tilemap_get_id(given_layers[t]))
+			        for (var i = 0; i < image_xscale; i++) {
+			            for (var j = 0; j < image_yscale; j++) {
+			                var _tile_data = tilemap_get(_tilemap, _cell_x + i, _cell_y + j);
+			                draw_tile(_tileset, _tile_data, 0, (i) * 20, (j) * 20);
+			                if (remove_original_tile)
+			                    tilemap_set(_tilemap, 0, _cell_x + i, _cell_y + j);
+			            }
+			        }
+				}
+				
+				else if layer_get_element_type(_elements[0]) == layerelementtype_sprite {
+					var a = layer_get_all_elements(_layer);
+					for (var i = 0; i < array_length(a); i++) {
+						if (layer_get_element_type(a[i]) == layerelementtype_sprite) {
+							var dspr = layer_sprite_get_sprite(a[i]);
+							var dind = layer_sprite_get_index(a[i]);
+							var dx = layer_sprite_get_x(a[i]) - x;
+							var dy = layer_sprite_get_y(a[i]) - y;
+							var dxscale = layer_sprite_get_xscale(a[i]);
+							var dyscale = layer_sprite_get_yscale(a[i]);
+							var dang = layer_sprite_get_angle(a[i]);
+							var db = layer_sprite_get_blend(a[i]);
+							var da = abs(layer_sprite_get_alpha(a[i]));
+							draw_sprite_ext(dspr, dind, dx, dy, dxscale, dyscale, dang, db, da)
+							if sprite_elements_make_invisible
+								layer_sprite_alpha(a[i], -da);
+						}
+					}
+				}
+			}
+			
+			if (layer_make_invisible)
+			    layer_set_visible(given_layers[t], false);
+				
+			if (match_layer_depth)
+			    depth = layer_get_depth(layer_get_id(given_layers[t])); // Yes, it'll end up as the last one in the array.
+		
+		}
+
         
         surface_reset_target();
         
@@ -452,20 +504,18 @@ function __generate_tile_sprite(tile_layer = "Tiles_1", remove_original_tile = t
         image_xscale = 1;
         image_yscale = 1;
 		
-		//
-		
-		if (layer_make_invisible)
-		    layer_set_visible(tile_layer, false);
-    
-		if (match_layer_depth)
-		    depth = layer_get_depth(layer_get_id(tile_layer));
-		
 		return [sprite_index, depth, x, y, image_xscale, image_yscale, sprite_width, sprite_height]
-    } else {
-        show_debug_message($"[{object_get_name(object_index)}]: {tile_layer} is not a valid tile layer.");
-		return 0
     }
 }
+
+///@desc	Annex a given minimum time to the hitstop timer of all hitstop object instances.
+function ___hitstop_timer_annex(_min) {
+	for (var h = 0; h < array_length(global.HITSTOP_OBJECTS); h ++) {
+		if instance_exists(global.HITSTOP_OBJECTS[h]) and variable_instance_exists(global.HITSTOP_OBJECTS[h], "hitstop_timer")
+			global.HITSTOP_OBJECTS[h].hitstop_timer = max(global.HITSTOP_OBJECTS[h].hitstop_timer, _min);
+	}	
+}
+
 
 ///@desc string_replace(), but, many
 ///	string    -     String to be copied

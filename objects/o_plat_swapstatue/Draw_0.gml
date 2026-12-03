@@ -1,5 +1,5 @@
 var gpp = global.platforming_perspective
-var can_hit = global.allow_use_platswap_statue
+var can_hit = variable_callable_to_value(global.platswapping_enabled)
 
 //Draw the shine
 shinetimer++
@@ -17,3 +17,5 @@ if !can_hit {pal_index = 7}
 pal_swap_set(pal_sprite, pal_index, false)
 draw_sprite(sprite_index, lerp(0, sprite_get_number(sprite_index)-0.001, gpp), xx, y)
 pal_swap_reset()
+
+//draw_text(x, y, string(y)) //debug

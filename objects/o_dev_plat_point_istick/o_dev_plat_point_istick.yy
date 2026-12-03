@@ -46,5 +46,5 @@
     "path":"sprites/spr_dev_node/spr_dev_node.yy",
   },
   "spriteMaskId":null,
-  "visible":false,
+  "visible":true,
 }

@@ -8,31 +8,31 @@ function guipos_y() {
 
 ///@desc Used to check if an instance is on the screen.
 ///@arg {Id.Instance|Asset.GMObject} [instance] instance to check
-///@arg {Real} [tolerance] tolerance for being onscreen. higher value means more tolerance. negative value means less. measured at gui scale!
+///@arg {Real} [tolerance] tolerance for being onscreen. higher value means more tolerance. negative value means less. measured at gui scale! default 0
 /// @arg {bool} [percise_collisions] whether the collision calculation should use a percise bounding box. false by default
 ///@arg {Real} [just_the_origin] if to check instance origin instead of whole collision. false by default
+///@arg {array} [extra_tolerance_array] array extra tolerance to add. format [x, y, up, down, left, right]. leaving out values at the end is ok.
 /// @return {Bool}
-function onscreen(instance = id, tolerance = 0, percise_collisions = false, just_the_origin = false) {	
+function onscreen(instance = id, tolerance = 0, percise_collisions = false, just_the_origin = false, extra_tolerance_array = [0, 0, 0, 0, 0, 0]) {	
     if !instance_exists(instance)
-        exit;
-    
-	if just_the_origin and point_in_rectangle(instance.x, instance.y,
-        guipos_x() - tolerance, 
-        guipos_y() - tolerance, 
-        guipos_x() + o_camera.width + tolerance, 
-        guipos_y() + o_camera.height + tolerance
-    )
-		return true;
-    else if collision_rectangle(
-        guipos_x() - tolerance, 
-        guipos_y() - tolerance, 
-        guipos_x() + o_camera.width + tolerance, 
-        guipos_y() + o_camera.height + tolerance, 
-        instance, percise_collisions, false
-    )
-        return true;
-    else
         return false;
+    
+	repeat(10)
+		array_push(extra_tolerance_array, 0);
+	
+	var sides = [
+		guipos_x() - tolerance - extra_tolerance_array[0] - extra_tolerance_array[4], 
+		guipos_y() - tolerance - extra_tolerance_array[1] - extra_tolerance_array[2], 
+		guipos_x() + o_camera.width + tolerance + extra_tolerance_array[0] + extra_tolerance_array[5],
+		guipos_y() + o_camera.height + tolerance + extra_tolerance_array[1] + extra_tolerance_array[3]
+	];
+	
+	if just_the_origin and point_in_rectangle(instance.x, instance.y, sides[0], sides[1], sides[2], sides[3])
+		return true;
+    else if collision_rectangle(sides[0], sides[1], sides[2], sides[3], instance, percise_collisions, false)
+        return true;
+    
+	return false;
 }
 
 ///@desc shakes the screen (with the gui layer) and returns the animation used

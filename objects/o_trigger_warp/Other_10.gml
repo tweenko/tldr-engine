@@ -9,6 +9,8 @@ if audio_exists(enter_sound)
 
 fader_fade(0, 1, 7);
 
+variable_instance_set(get_leader(), "___warping", true)
+
 if !(global.platforming_perspective > 0)
 	get_leader().moveable = false;
 

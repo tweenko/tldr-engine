@@ -23,5 +23,16 @@
             "name": "ノボるのツメ",
             "desc": ["とても小さくて　都合よく目に見えないツメ。\n使えば　いかにも登れそうなカベを登れる。", "--"]
         }
+    },
+
+    "item_key_petal_feather": {
+        "en": {
+            "name": "PetalFeather",
+            "desc": ["A petal which makes you light as a feather.", "Allows the use of MYSTERIOUS STATUES."]
+        },
+        "ja": {
+            "name": "ペタルフェザー",
+            "desc": ["持つと体が羽根のように軽くなる花びら。", "「ナゾの像」を使えるようになる。"]
+        }
     }
 }

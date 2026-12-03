@@ -41,6 +41,8 @@ is_party = false
 	player_followerhookcode_reset = function(){
 		player_followerhookcode_a = function(){
 			if get_leader().moving
+			or get_leader().sliding
+			or get_leader().prevsliding
 				array_insert_cycle(record, 0, __new_record());
 		};
 		player_followerhookcode_b = function(){
@@ -171,6 +173,12 @@ is_party = false
 	
 	handle_walk_sprites = function(){}
 	handle_walk_sprites_standard = function(){
+		// fix sliding exit
+		if sliding {
+			moving = false
+			dir = DIR.DOWN
+		}
+
 		// walk sprite speeds
 		if moving && !is_in_battle && !is_enemy && s_dynamic && !s_override {
 			if !startedmoving {

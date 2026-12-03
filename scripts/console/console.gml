@@ -208,6 +208,16 @@ function console_command_noclip() : console_command() constructor {
 }
 console_command_register(console_command_noclip);
 
+function console_command_debug_overlay() : console_command() constructor {
+    hotkey = ord("G");
+    name = "Toggle the Debug Overlay";
+    desc = "Toggles the debug overlay from Gamemaker.";
+    execute = function() {
+        show_debug_overlay(!is_debug_overlay_open());
+    };
+}
+console_command_register(console_command_debug_overlay);
+
 
 function console_log(_text, _drawer = method(self, function(_offx = 0, _offy = 0) { // possibly replace with a text typer
     draw_set_alpha(alpha * .75);

@@ -19,3 +19,4 @@ if place_meeting(x, y, get_leader()) {
 else if trigger_exit {
 	event_user(1)
 }
+step_code()

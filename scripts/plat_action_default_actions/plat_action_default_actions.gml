@@ -98,6 +98,27 @@ function plat_action_ralsei_hang__actor_create(){
 function plat_action_ralsei_hang__actor_step(){
 	if instance_exists(pahang_node)
 		pahang_node.in_use = true;
+	
+	if instance_exists(o_enc_anim)
+	{
+		if pahang_stage != 0 {
+			var ef = instance_create(o_eff_generic, xprevious, yprevious, depth)
+			ef.sprite_index = sprite_index
+			ef.image_index = image_index
+			ef.image_speed = 0
+			ef.life = 3
+			if instance_exists(o_eff_ralseihang) {
+				ef = instance_create(o_eff_generic, o_eff_ralseihang.xprevious, o_eff_ralseihang.yprevious, o_eff_ralseihang.depth)
+				ef.sprite_index = spr_plat_ralsei_hanging
+				ef.image_index = o_eff_ralseihang.image_index
+				ef.image_speed = 0
+				ef.life = 3
+			}
+			sprite_index = spr_plat_ralsei_jump_down
+		}
+		s_override = false
+		plat_action_ralsei_hang__actor_create();
+	}
 }
 function plat_action_ralsei_hang__actor_endstep(){
 	if pahang_stage == 1 {
@@ -138,7 +159,7 @@ function plat_action_ralsei_hang__actor_endstep(){
 	if pahang_stage == 4 {
 	
 		if (pahang_node != noone and !instance_exists(pahang_node))
-		or InputPressed(INPUT_VERB.OTHER)
+		//or InputPressed(INPUT_VERB.OTHER)
 			pahang_stage = 5;
 			
 		if instance_exists(pahang_node) {
@@ -242,4 +263,6 @@ function plat_action_ralsei_hang__actor_endstep(){
 		y = pahang_node_tracky;
 		pahang_saved_depth = depth;
 	}
+	if pahang_stage == 4 and !onscreen(id, 100, undefined, undefined, [0, 300])
+		pahang_stage = 5
 }

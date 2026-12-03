@@ -1,8 +1,7 @@
-/// @description player input
+/// @description player input and follower hook code
 
-if !instance_exists(o_plat_swapstatue)
-or !instance_exists(o_plat_wall)
-	global.platforming_perspective=0;
+if !(instance_exists(o_plat_swapstatue) or instance_exists(o_plat_wall))
+	global.platforming_perspective = 0;
 
 if global.platforming_perspective == 1
 	player_movecode = "drplatforming";

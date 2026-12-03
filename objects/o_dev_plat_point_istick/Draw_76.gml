@@ -8,3 +8,4 @@ if do_set_inst_depth for (var i = 0; i < array_length(target_instance); i ++) {
 		
 	}
 }
+image_alpha = 0

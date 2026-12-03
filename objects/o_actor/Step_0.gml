@@ -21,7 +21,7 @@ if is_player && check_canmove {
 }
 
 // if i am a follower and i am following the leader
-else if follow && is_follower && instance_exists(follow_target) and !hitstopped{
+else if follow && is_follower && instance_exists(follow_target) && !hitstopped{
 	if is_in_battle {
 		get_leader().player_followerhookcode_reset();
 		script_execute_ext(get_leader().player_followerhookcode_a);
@@ -33,8 +33,12 @@ else if follow && is_follower && instance_exists(follow_target) and !hitstopped{
 		__refresh_follow(pos);
 		script_execute_ext(get_leader().player_followerhookcode_b);
 	}
+	
+	if !place_meeting(x, y, o_trigger_slide){
+		sliding = false
+	}
 }
-else if sliding and !hitstopped{
+else if sliding && !hitstopped{
 	if instance_exists(slideinst) && !place_meeting(x, y, slideinst){
 		sliding = false
 		y -= global.slide_speed

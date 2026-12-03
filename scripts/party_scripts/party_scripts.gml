@@ -86,6 +86,9 @@ function party_leader_warp(target_marker_type, target_marker_id, warp_dir = DIR.
             event_user(1)
         }
     }
+	
+	if instance_exists(marker)
+		return marker
 }
 
 ///@desc creates an actor standing in for the party member

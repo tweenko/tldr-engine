@@ -23,7 +23,7 @@ if instance_exists(target) {
 			o.dir = DIR.DOWN
 			o.follow = follow_save
 			o.slideinst = noone;
-			
+			o.y -= 0.2;
 			party_member_interpolate(o.name);
 		}
 	}
