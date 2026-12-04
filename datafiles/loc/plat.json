@@ -1,0 +1,86 @@
+{
+	"txt_platswapstatue_nofeather": {
+        "en": [
+			"* (A mysterious structure.)",
+			"* (It seems to be sealed with some sort of power...)"
+		],
+        "ja": [
+			"＊ (なんらかの力で　封印されている\n　 ようだ…)",
+			"＊ (ジョウロが　頭に乗った状態では\n　 ジャンプできない)"
+		]
+	},
+	
+	"txt_platact_headers_basic": {
+        "en": [
+			"No ACT",
+			"Check",
+			"ACT",
+			"Stunbuster",
+			"Hook",
+			"Menu",
+			"Use",
+			"Ralsei Fall",
+		],
+        "ja": [
+			"こうどうなし",
+			"ぶんせき",
+			"こうどう",
+			"スタンバスター",
+			"引っかける",
+			"メニュー",
+			"使う",
+			"ラルセイフォール",
+		]
+	},
+	
+	"txt_platact_dialogues_basic": {
+        "en": [
+			"This should stop it for a sec.",
+			"If it hooks, I can hang!",
+			"Look at and access your menu.",
+			"I'll cut down Ralsei.",
+			
+		],
+        "ja": [
+			"これで少しのあいだ　止まるはずだ。",
+			"引っかかるなら　ぶら下がれるよ！",
+			"メニューに　アクセスできる。",
+			"ラルセイを切り落とすぜ。",
+			
+		]
+	},
+	
+	"txt_platact_descriptions_basic": {
+        "en": [
+			"* No ACTs are available.",
+			"* Press a direction to select an ACT.",
+			"* The enemy is guarding against ACTS!",
+			"* {0} is recharging.",
+			"* {0} is recharging. {1} is  ready.",
+			"* {0} and {1} are  recharging.",
+			"*",
+		],
+        "ja": [
+			"＊ できる「こうどう」がない。",
+			"＊ 方向入力をして　こうどうを選択。",
+			"＊ 敵は　こうどうを　ブロックしている！",
+			"＊ {0}　リチャージ中。",
+			"＊ {0}　リチャージ中。\n　 {1}　準備OK。",
+			"＊ スージィとラルセイは　リチャージ中。",
+			"＊"
+		]
+	},
+	
+	"txt_platact_descriptions_extended": {
+        "en": [
+			"* {0} and {1} and {2} are recharging.",
+			"* {0} and {1} are recharging.\n{2} is ready.",
+			"* {0} is recharging.\n{1} and {2} are ready.",
+			"* {0}, {1}, {2}, {3} are recharging.",
+			"* {0} and {1} and {2} are recharging.\n{3} is ready.",
+			"* {0} and {1} are recharging.\n{2} and {3} are ready.",
+			"* {0} is recharging.\n{1}, {2} and {3} are ready.",
+			"* Everyone is recharging.",
+		]
+	}
+}

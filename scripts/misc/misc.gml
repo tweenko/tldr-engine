@@ -394,3 +394,149 @@ function draw_pixel_center(x, y, w, h, col = draw_get_color(), alp = draw_get_al
 function input_verb_get_name(_verb) {
     return loc("menu_controls_" + string_lower(InputVerbGetExportName(_verb)))
 }
+
+/// @desc   Returns the id of the nth nearest instance of an object to a given point or noone if none is found.
+/// @param  {real}      _x           test point x-coordinate
+/// @param  {real}      _y           test point y-coordinate
+/// @param  {object}    object      object index (or all)
+/// @param  {real}      n           proximity
+/// @return {instance}  object instance id
+/// GMLscripts.com/license
+function instance_nth_nearest(_x, _y, objects_array, n)
+{
+	if objects_array == [] return noone
+    n = clamp(array_length(objects_array) - 1, 1, n);
+    var list = ds_priority_create();
+    var nearest = noone;
+	for (var i = 0; i < array_length(objects_array); ++i) {
+		with objects_array[i] ds_priority_add(list, id, distance_to_point(_x, _y));
+	}
+    repeat (n) nearest = ds_priority_delete_min(list);
+    ds_priority_destroy(list);
+    return nearest;
+}
+
+///@desc	Generate sprite from given tile and asset layers. Note: Sprite won't generate if empty!
+function __generate_sprite_from_layers(given_layers, remove_original_tile = true, layer_make_invisible = false, match_layer_depth = true, sprite_elements_make_invisible = true){
+    draw_set_colour(c_white);
+    var _cell_x = floor(x / 20);
+    var _cell_y = floor(y / 20);
+	
+	if !is_array(given_layers)
+		given_layers = [given_layers]
+	
+	for (var t = 0; t < array_length(given_layers); t++) {
+		if !layer_exists(given_layers[t])
+			array_delete(given_layers, t, 1);
+	}
+	
+	if array_length(given_layers) == 0 {
+        show_debug_message($"[{object_get_name(object_index)}]: {given_layers} does not contain a valid tile or asset layer.");
+		return 0
+	}
+    else if (sprite_width > 0) and (sprite_height > 0) {
+		
+        var _tempsurf = surface_create(sprite_width, sprite_height);
+        
+        surface_set_target(_tempsurf);
+        draw_clear_alpha(0, 0);
+        
+		for (var t = 0; t < array_length(given_layers); t++) {
+			if !layer_exists(given_layers[t])
+				continue
+			
+			var _layer = layer_get_id(given_layers[t])
+			var _elements = layer_get_all_elements(_layer)
+			
+			if array_length(_elements) > 0 {
+				
+				if layer_get_element_type(_elements[0]) == layerelementtype_tilemap {
+			        var _tilemap = layer_tilemap_get_id(given_layers[t])
+			        var _tileset = tilemap_get_tileset(layer_tilemap_get_id(given_layers[t]))
+			        for (var i = 0; i < image_xscale; i++) {
+			            for (var j = 0; j < image_yscale; j++) {
+			                var _tile_data = tilemap_get(_tilemap, _cell_x + i, _cell_y + j);
+			                draw_tile(_tileset, _tile_data, 0, (i) * 20, (j) * 20);
+			                if (remove_original_tile)
+			                    tilemap_set(_tilemap, 0, _cell_x + i, _cell_y + j);
+			            }
+			        }
+				}
+				
+				else if layer_get_element_type(_elements[0]) == layerelementtype_sprite {
+					var a = layer_get_all_elements(_layer);
+					for (var i = 0; i < array_length(a); i++) {
+						if (layer_get_element_type(a[i]) == layerelementtype_sprite) {
+							var dspr = layer_sprite_get_sprite(a[i]);
+							var dind = layer_sprite_get_index(a[i]);
+							var dx = layer_sprite_get_x(a[i]) - x;
+							var dy = layer_sprite_get_y(a[i]) - y;
+							var dxscale = layer_sprite_get_xscale(a[i]);
+							var dyscale = layer_sprite_get_yscale(a[i]);
+							var dang = layer_sprite_get_angle(a[i]);
+							var db = layer_sprite_get_blend(a[i]);
+							var da = abs(layer_sprite_get_alpha(a[i]));
+							draw_sprite_ext(dspr, dind, dx, dy, dxscale, dyscale, dang, db, da)
+							if sprite_elements_make_invisible
+								layer_sprite_alpha(a[i], -da);
+						}
+					}
+				}
+			}
+			
+			if (layer_make_invisible)
+			    layer_set_visible(given_layers[t], false);
+				
+			if (match_layer_depth)
+			    depth = layer_get_depth(layer_get_id(given_layers[t])); // Yes, it'll end up as the last one in the array.
+		
+		}
+
+        
+        surface_reset_target();
+        
+		var _get_origin_xoffset = sprite_get_xoffset(sprite_index)
+		var _get_origin_yoffset = sprite_get_yoffset(sprite_index)
+        sprite_index = sprite_create_from_surface(_tempsurf, 0, 0, sprite_width, sprite_height, false, false, _get_origin_xoffset, _get_origin_yoffset);
+        
+        surface_free(_tempsurf);
+        
+        image_xscale = 1;
+        image_yscale = 1;
+		
+		return [sprite_index, depth, x, y, image_xscale, image_yscale, sprite_width, sprite_height]
+    }
+}
+
+///@desc	Annex a given minimum time to the hitstop timer of all hitstop object instances.
+function ___hitstop_timer_annex(_min) {
+	for (var h = 0; h < array_length(global.HITSTOP_OBJECTS); h ++) {
+		if instance_exists(global.HITSTOP_OBJECTS[h]) and variable_instance_exists(global.HITSTOP_OBJECTS[h], "hitstop_timer")
+			global.HITSTOP_OBJECTS[h].hitstop_timer = max(global.HITSTOP_OBJECTS[h].hitstop_timer, _min);
+	}	
+}
+
+
+///@desc string_replace(), but, many
+///	string    -     String to be copied
+///	array     -     [substring, newstring]
+///	array     -     [substring, newstring]
+///	...
+function string_replace_many() {
+	var str = argument[0]
+	if argument_count > 1 for (var i = 1; i < argument_count; i ++) {
+		str = string_replace(str, argument[i][0], argument[i][1]);
+	}
+	return str
+}
+
+///@desc lerp() but it snaps to the second value if under a certain range
+///@param {real} a The first value.
+///@param {real} b The second value.
+///@param {real} amt The amount to interpolate.
+///@param {real} r The range that the return should snap to the second value at.
+function lerp_snap(a, b, amt, r=0.1){
+	if a == b return b;
+	else if (a >= b-r && a <= b+r) return b;
+	else return lerp(a, b, amt);
+}
