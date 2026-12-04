@@ -59,7 +59,7 @@ function player_platforming_init(){
 	
 	pf_savedsafeposition = [x, y];
 	
-	pf__attackaddtime = 0.6
+	pf__attackaddtime = 0.5
 	pf__attack_airslash_buffer_max = 15;
 	pf_attacking = false;
 	pf_attacktime = 0;
@@ -441,24 +441,29 @@ function player_platforming_execute(){
 		pf_final_ychange = min(plf_SensorA_dist, plf_SensorB_dist);
 	var can_slopeandstick = grounded and place_meeting(xprevious, y+4, player_array_collisions)
 	var highstep = place_meeting(x, y, o_dev_plat_zone_highstep)
-	player_locomote_and_collide_except(player_array_collisions, player_array_exceptions, 4,
-		undefined, //speedmult
-		false, //actordir
-		270 + 0, //yaw
-		pf_hurt ? 0 : pf_final_xchange, //override x
-		pf_final_ychange, //override y
-		[pf_forceX], //add x
-		[pf_forceY], //add y
-		can_slopeandstick ? (highstep ? 64 : 18) : 0, //SlopeIterationsX
-		undefined, //SlopeIterationsY
-		{U : 0, D : can_slopeandstick ? (highstep ? 64 : 18) : 0, L : 0, R : 0},
-		false, //DoCircularize
-		false, //slowintowalls
-		place_meeting(x, y + 4, o_eff_ralseihang) ? -1 : undefined, //positionrounding
-		true, //SuppressHorizontalInput
-		true, //SuppressVerticalInput
-		true, //RestrictXBasedOnPreviousY
-		false //RestrictYBasedOnPreviousX
+	player_locomote_and_collide_except(
+		pm_override__colo						 != pointer_null ? pm_override__colo					  :    player_array_collisions,
+		pm_override__xcep						 != pointer_null ? pm_override__xcep					  :    player_array_exceptions,
+		pm_override_StepSpeed					 != pointer_null ? pm_override_StepSpeed				  :    4,
+		pm_override_SpeedMultipliers			 != pointer_null ? pm_override_SpeedMultipliers			  :    undefined,
+		pm_override_DoCalculateActorDirection  	 != pointer_null ? pm_override_DoCalculateActorDirection  :    false,
+		pm_override_Yaw						  	 != pointer_null ? pm_override_Yaw						  :    270 + 0,
+		pm_override_OverrideAttemptX			 != pointer_null ? pm_override_OverrideAttemptX			  :    (pf_hurt ? 0 : pf_final_xchange),
+		pm_override_OverrideAttemptY			 != pointer_null ? pm_override_OverrideAttemptY			  :    pf_final_ychange,
+		pm_override_AddAttemptX				  	 != pointer_null ? pm_override_AddAttemptX				  :    [pf_forceX],
+		pm_override_AddAttemptY				  	 != pointer_null ? pm_override_AddAttemptY				  :    [pf_forceY],
+		pm_override_SlopeIterationsX			 != pointer_null ? pm_override_SlopeIterationsX			  :    (can_slopeandstick ? (highstep ? 64 : 18) : 0),
+		pm_override_SlopeIterationsY			 != pointer_null ? pm_override_SlopeIterationsY			  :    undefined,
+		pm_override_StickIterations			  	 != pointer_null ? pm_override_StickIterations			  :    {U : 0, D : can_slopeandstick ? (highstep ? 64 : 18) : 0, L : 0, R : 0},
+		pm_override_DoCircularize			  	 != pointer_null ? pm_override_DoCircularize			  :    false,
+		pm_override_SlowIntoWalls			  	 != pointer_null ? pm_override_SlowIntoWalls			  :    false,
+		pm_override_PositionRounding			 != pointer_null ? pm_override_PositionRounding			  :    (place_meeting(x, y + 4, o_eff_ralseihang) ? -1 : undefined),
+		pm_override_SuppressHorizontalInput	  	 != pointer_null ? pm_override_SuppressHorizontalInput	  :    true,
+		pm_override_SuppressVerticalInput	  	 != pointer_null ? pm_override_SuppressVerticalInput	  :    true,
+		pm_override_RestrictXBasedOnPreviousY  	 != pointer_null ? pm_override_RestrictXBasedOnPreviousY  :    true,
+		pm_override_RestrictYBasedOnPreviousX  	 != pointer_null ? pm_override_RestrictYBasedOnPreviousX  :    false,
+		pm_override_Verbs					  	 != pointer_null ? pm_override_Verbs					  :	   undefined,
+		pm_override_ForcedKeys				  	 != pointer_null ? pm_override_ForcedKeys				  :    undefined
 	);
 	
 	// downcrouch-activating
@@ -613,7 +618,7 @@ function actor_platforming_animate(_dx, _dy, _dir) {
     }
     else if pf_land > 0 || pf_land_visual > 0 {
         sprite_index = s_plat_land;
-        image_index = (image_number - 1) * pf_land/8;
+        image_index = ((image_number - 1) * pf_land/4) - 1;
     }
     else if !(_dx < 1 and _dx > -1) {
         if pf_turn_timer > 0 {

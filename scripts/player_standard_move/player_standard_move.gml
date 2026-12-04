@@ -46,7 +46,30 @@ function player_standard_move(){
 	}
     
 	// locomote
-	player_locomote_and_collide_except(noclip ? noone : player_array_collisions, player_array_exceptions, spd);
+	player_locomote_and_collide_except(
+		pm_override__colo						 != pointer_null ? pm_override__colo					  : (noclip ? noone : player_array_collisions),
+		pm_override__xcep						 != pointer_null ? pm_override__xcep					  : player_array_exceptions, 
+		pm_override_StepSpeed					 != pointer_null ? pm_override_StepSpeed				  : spd,
+		pm_override_SpeedMultipliers			 != pointer_null ? pm_override_SpeedMultipliers			  : undefined,
+		pm_override_DoCalculateActorDirection  	 != pointer_null ? pm_override_DoCalculateActorDirection  : undefined,
+		pm_override_Yaw						  	 != pointer_null ? pm_override_Yaw						  : undefined,
+		pm_override_OverrideAttemptX			 != pointer_null ? pm_override_OverrideAttemptX			  : undefined,
+		pm_override_OverrideAttemptY			 != pointer_null ? pm_override_OverrideAttemptY			  : undefined,
+		pm_override_AddAttemptX				  	 != pointer_null ? pm_override_AddAttemptX				  : undefined,
+		pm_override_AddAttemptY				  	 != pointer_null ? pm_override_AddAttemptY				  : undefined,
+		pm_override_SlopeIterationsX			 != pointer_null ? pm_override_SlopeIterationsX			  : undefined,
+		pm_override_SlopeIterationsY			 != pointer_null ? pm_override_SlopeIterationsY			  : undefined,
+		pm_override_StickIterations			  	 != pointer_null ? pm_override_StickIterations			  : undefined,
+		pm_override_DoCircularize			  	 != pointer_null ? pm_override_DoCircularize			  : undefined,
+		pm_override_SlowIntoWalls			  	 != pointer_null ? pm_override_SlowIntoWalls			  : undefined,
+		pm_override_PositionRounding			 != pointer_null ? pm_override_PositionRounding			  : undefined,
+		pm_override_SuppressHorizontalInput	  	 != pointer_null ? pm_override_SuppressHorizontalInput	  : undefined,
+		pm_override_SuppressVerticalInput	  	 != pointer_null ? pm_override_SuppressVerticalInput	  : undefined,
+		pm_override_RestrictXBasedOnPreviousY  	 != pointer_null ? pm_override_RestrictXBasedOnPreviousY  : undefined,
+		pm_override_RestrictYBasedOnPreviousX  	 != pointer_null ? pm_override_RestrictYBasedOnPreviousX  : undefined,
+		pm_override_Verbs					  	 != pointer_null ? pm_override_Verbs					  : undefined,
+		pm_override_ForcedKeys				  	 != pointer_null ? pm_override_ForcedKeys				  : undefined
+	);
 	
 	// set moving
 	moving = am_locomoting;
