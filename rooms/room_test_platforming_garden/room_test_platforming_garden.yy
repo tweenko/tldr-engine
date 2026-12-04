@@ -102,6 +102,9 @@
     {"name":"inst_2696819E","path":"rooms/room_test_platforming_garden/room_test_platforming_garden.yy",},
     {"name":"inst_32500EDC","path":"rooms/room_test_platforming_garden/room_test_platforming_garden.yy",},
     {"name":"inst_2B649877","path":"rooms/room_test_platforming_garden/room_test_platforming_garden.yy",},
+    {"name":"inst_27098D14","path":"rooms/room_test_platforming_garden/room_test_platforming_garden.yy",},
+    {"name":"inst_483EF979","path":"rooms/room_test_platforming_garden/room_test_platforming_garden.yy",},
+    {"name":"inst_75B9B215","path":"rooms/room_test_platforming_garden/room_test_platforming_garden.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -209,6 +212,13 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_plat_decor","path":"objects/o_plat_decor/o_plat_decor.yy",},"propertyId":{"name":"collide_ow","path":"objects/o_plat_decor/o_plat_decor.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"False",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_plat_decor","path":"objects/o_plat_decor/o_plat_decor.yy",},"propertyId":{"name":"depth_sort_with_y_in_ow","path":"objects/o_plat_decor/o_plat_decor.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":730.0,"y":320.0,},
+        {"$GMRInstance":"v4","%Name":"inst_27098D14","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_27098D14","objectId":{"name":"o_dev_ambiance","path":"objects/o_dev_ambiance/o_dev_ambiance.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_dev_ambiance","path":"objects/o_dev_ambiance/o_dev_ambiance.yy",},"propertyId":{"name":"footsteps","path":"objects/o_dev_ambiance/o_dev_ambiance.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},
+        {"$GMRInstance":"v4","%Name":"inst_483EF979","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_483EF979","objectId":{"name":"o_dev_world","path":"objects/o_dev_world/o_dev_world.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":20.0,"y":0.0,},
+        {"$GMRInstance":"v4","%Name":"inst_75B9B215","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_75B9B215","objectId":{"name":"o_dev_music","path":"objects/o_dev_music/o_dev_music.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_dev_music","path":"objects/o_dev_music/o_dev_music.yy",},"propertyId":{"name":"mus","path":"objects/o_dev_music/o_dev_music.yy",},"resource":{"name":"mus_ex_test_zone","path":"sounds/mus_ex_test_zone/mus_ex_test_zone.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"mus_ex_test_zone",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":40.0,"y":0.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Platforms","depth":1000,"effectEnabled":true,"effectType":null,"gridX":10,"gridY":10,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_359903B5","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_359903B5","objectId":{"name":"o_plat_tileconversion_to_wall","path":"objects/o_plat_tileconversion_to_wall/o_plat_tileconversion_to_wall.yy",},"previewSprite":{"name":"spr_tileconversion_to_wall_bt0","path":"sprites/spr_tileconversion_to_wall_bt0/spr_tileconversion_to_wall_bt0.yy",},"properties":[

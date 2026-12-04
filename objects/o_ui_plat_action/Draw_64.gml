@@ -30,11 +30,13 @@ with o_plat_action_node {
 }
 if instance_exists(selection_inst) {
 	if selection_inst.object_index == o_plat_action_node {
-		headtxt = party_getdata(selection_inst.char, "plataction_default_action_title_front")
+		headtxt = party_getdata(selection_inst.char, "plataction_default_action_title_name")
 		if selection_inst.ui_header_override != -1
 			headtxt += selection_inst.ui_header_override;
-		else
-			headtxt += party_getdata(selection_inst.char, "plataction_default_action_title")
+		else //if instance_exists(selection_inst.char)
+			headtxt += party_getdata(selection_inst.char, "plataction_default_action_title_act")
+		//else
+		//	headtxt += "Error?";
 		
 		desctxt = loc("txt_platact_descriptions_basic")[6]//'*'
 		var t = loc("txt_platact_headers_basic")[6]//'Use'

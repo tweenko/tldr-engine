@@ -32,6 +32,9 @@
     {"name":"inst_17D33E1A","path":"rooms/room_test_platforming_shrine/room_test_platforming_shrine.yy",},
     {"name":"inst_6E77F078","path":"rooms/room_test_platforming_shrine/room_test_platforming_shrine.yy",},
     {"name":"inst_E8B0588","path":"rooms/room_test_platforming_shrine/room_test_platforming_shrine.yy",},
+    {"name":"inst_2C7428F7","path":"rooms/room_test_platforming_shrine/room_test_platforming_shrine.yy",},
+    {"name":"inst_3C4B1B55","path":"rooms/room_test_platforming_shrine/room_test_platforming_shrine.yy",},
+    {"name":"inst_7273C2A9","path":"rooms/room_test_platforming_shrine/room_test_platforming_shrine.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -66,6 +69,13 @@
         {"$GMRInstance":"v4","%Name":"inst_E8B0588","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":true,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_E8B0588","objectId":{"name":"o_dev_plat_point_istick","path":"objects/o_dev_plat_point_istick/o_dev_plat_point_istick.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_dev_plat_point_istick","path":"objects/o_dev_plat_point_istick/o_dev_plat_point_istick.yy",},"propertyId":{"name":"target_instance","path":"objects/o_dev_plat_point_istick/o_dev_plat_point_istick.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"inst_6E77F078",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":260.0,"y":210.0,},
+        {"$GMRInstance":"v4","%Name":"inst_2C7428F7","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2C7428F7","objectId":{"name":"o_dev_ambiance","path":"objects/o_dev_ambiance/o_dev_ambiance.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_dev_ambiance","path":"objects/o_dev_ambiance/o_dev_ambiance.yy",},"propertyId":{"name":"footsteps","path":"objects/o_dev_ambiance/o_dev_ambiance.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},
+        {"$GMRInstance":"v4","%Name":"inst_3C4B1B55","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_3C4B1B55","objectId":{"name":"o_dev_world","path":"objects/o_dev_world/o_dev_world.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":20.0,"y":0.0,},
+        {"$GMRInstance":"v4","%Name":"inst_7273C2A9","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7273C2A9","objectId":{"name":"o_dev_music","path":"objects/o_dev_music/o_dev_music.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"o_dev_music","path":"objects/o_dev_music/o_dev_music.yy",},"propertyId":{"name":"mus","path":"objects/o_dev_music/o_dev_music.yy",},"resource":{"name":"mus_ex_test_zone","path":"sounds/mus_ex_test_zone/mus_ex_test_zone.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"mus_ex_test_zone",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":40.0,"y":0.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Platforms","depth":1000,"effectEnabled":true,"effectType":null,"gridX":10,"gridY":10,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_7F296674","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7F296674","objectId":{"name":"o_plat_wall_example_block_ow","path":"objects/o_plat_wall_example_block_ow/o_plat_wall_example_block_ow.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":3.0,"scaleY":3.0,"x":60.0,"y":140.0,},
