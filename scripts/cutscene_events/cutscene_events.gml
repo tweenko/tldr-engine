@@ -195,9 +195,9 @@ function cutscene_player_canmove(_can_move, _global = false) {
     );
 }
 /// @desc set whether the party members are following the leader
-function cutscene_party_follow(follow) {
-    var event = new cutscene_event(method({follow}, function() {
-        party_setfollow(follow);
+function cutscene_party_follow(follow, name = "all") {
+    var event = new cutscene_event(method({follow, name}, function() {
+        party_setfollow(follow, name);
     }));
     
     cutscene_queue_event(
@@ -385,6 +385,7 @@ function cutscene_party_interpolate() {
         event
     );
 }
+
 /// @desc pan the camera using two animation instances during a cutscene
 /// @param {real} x_dest  set to undefined if you don't want to move on this axis
 /// @param {real} y_dest  set to undefined if you don't want to move on this axis

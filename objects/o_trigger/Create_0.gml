@@ -6,3 +6,4 @@ can_trigger = true;
 trigger_code = function(){}
 trigger_exit_code = function(){}
 trigger_step_code = function(){}
+step_code = function(){}

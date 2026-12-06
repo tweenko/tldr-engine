@@ -13,5 +13,8 @@ with target {
 	sliding = true
 }
 
-audio_play(snd_noise)
-snd = audio_play(snd_paper_surf,1)
+if audio_exists(snd) and !audio_is_playing(snd) {
+	audio_play(snd,1)
+	if audio_exists(snd_enter) and (get_leader().y >= bbox_top + 5)
+		audio_play(snd_enter)
+}

@@ -47,3 +47,13 @@ function item_key_claimbclaws() : item_key() constructor {
     item_localize("item_key_claimb_claws");
 }
 item_register(item_key_claimbclaws);
+
+function item_key_petalfeather() : item_key() constructor {
+	name = ["PetalFeather"];
+	desc = ["A petal which makes you\nlight as a feather.", "Allows the use of MYSTERIOUS\nSTATUES."];
+	
+    can_use = false;
+    
+    item_localize("item_key_petal_feather");
+}
+item_register(item_key_petalfeather);
