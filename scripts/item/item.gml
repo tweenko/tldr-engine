@@ -10,12 +10,9 @@ function item() constructor {
     
 	// item specific
 	use_type = ITEM_USE.INDIVIDUAL
-	can_use = true // can also be a function that returns boolean
-	throw_scripts = {
-		can: true,
-		execute_code: function(_index) { //executes this INSTEAD of the default item_delete
-		},
-	}
+	can_use = true; // can also be a function that returns boolean
+    can_toss = true; // can also be a function that returns boolean
+	toss_execute = undefined; // executed instead of `item_delete`. argument 0 is the item slot
 	
 	// equippable specific
 	stats = {
@@ -39,6 +36,7 @@ function item() constructor {
     use_instant = function(item_index, target_index) {}
     use_instant_cancel = function(item_index, target_index) {}
     
+    use_lw_equip_text = loc("menu_lw_equip_text");
     use_encounter_text = "item_use" // will be localized. {0} is the party member name and {1} is the item name. can also be callable
 	use = function(item_index, target_index, caller = -1) {}
 	use_args = []
@@ -255,7 +253,8 @@ function item_get_in_stock(item_struct) {
 	return variable_callable_to_value(item_struct.shop_in_stock);
 }
 
-///@desc returns the type of an item
+/// @desc returns the type of an item
+/// @return {enum.ITEM_TYPE}
 function item_get_type(item_struct) {
     if is_undefined(item_struct)
         return undefined
@@ -275,6 +274,8 @@ function item_get_type(item_struct) {
             return ITEM_TYPE.KEY;
         if array_contains(tags, "@@parent=item_spell")
             return ITEM_TYPE.SPELL; 
+        if array_contains(tags, "@@parent=item_light")
+            return ITEM_TYPE.LIGHT; 
     }
 }
 
@@ -553,12 +554,12 @@ function item_spell_get_index(_item_ref, _party_name) {
  */
 function item_spell_reload(_party_name, _spell_index, _data = undefined) {
     var __iteminst = asset_get_index(instanceof(party_getdata(_party_name, "spells")[_spell_index]))
-    var _n = undefined
+    var _n = {}
     
     if !is_undefined(_data)
-        _n = new __iteminst(_data)
+		with (_n) script_execute(__iteminst, _data) // call the constructor from the script
     else 
-    	_n = new __iteminst()
+    	with (_n) script_execute(__iteminst)
         
     party_getdata(_party_name, "spells")[_spell_index] = _n
 }

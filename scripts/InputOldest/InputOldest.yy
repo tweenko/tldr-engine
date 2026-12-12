@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"dialogue",
+  "%Name":"InputOldest",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"dialogue",
+  "name":"InputOldest",
   "parent":{
-    "name":"engine",
-    "path":"folders/@Engine/scripts/systems/engine.yy",
+    "name":"Many",
+    "path":"folders/@Engine/External Libraries/Input/Checkers/Many.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
