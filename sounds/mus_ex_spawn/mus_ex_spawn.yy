@@ -22,5 +22,8 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"mus_ex_spawn.ogg",
+  "tags":[
+    "TLDR_Music_Example",
+  ],
   "volume":1.0,
 }

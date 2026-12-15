@@ -1,28 +1,38 @@
-event_inherited();
+event_inherited()
 
-var _bx = -80
-var _by = 50
+var _bx = 320-70
+var _by = 10
 
-draw_set_font(loc_font("main"));
-draw_set_colour(merge_color(c_white, c_orange, .5));
-var text = "[CTRL+UP] to pitch up played sounds."
+var txt = ""
+draw_set_font(loc_font("main"))
+draw_set_color(c_white)
+
+if _see_astreams {
+	txt = ("astreams:\n" + string(global.astreams))
+	draw_set_colour(merge_color(c_white, c_blue, .5))
+	draw_text_ext_transformed(_bx, _by, txt, 20, 280*2, .5, .5, 0)
+	_by += string_height_ext(txt, 10, 280*2) + 5
+}
+
+txt = "[SPACEBAR] to toggle the astream instance list."
++"\n[CTRL+UP] to pitch up played sounds."
 +"\n[CTRL+DOWN] to pitch down played sounds."
-+"\n[ALT] to reset the pitch."
-+"\n[BACKSPACE] to toggle current sound stopping when playing."
-draw_text_transformed(_bx+320, _by, text, 1, 1, 0);
++"\n[CTRL+SPACEBAR] to reset the pitch."
++"\n[ALT] to stop the currently playing sound."
+//+"\n[CTRL+ALT+PERIOD] to toggle stopping the last sound. (WARNING: LOUD)"
+draw_set_colour(merge_color(c_aqua, c_blue, .5))
+draw_text_transformed(_bx, _by, txt, 1, 1, 0)
+_by += string_height_ext(txt, 10, 280) + 16
 
 if (category < 0 or selection < 0 or category > array_length(display_list) - 1 or selection > array_length(display_list[category].items) - 1) exit
 var hovered_item = display_list[category].items[selection]
 if !is_undefined(hovered_item) {
-	//var cat_color = display_list[category].color;
-	//var cat_color_mellow = merge_colour(cat_color, c_white, .5);
-	//var cat_color_highlight = merge_colour(cat_color, c_white, .75);
-    
-	_by += string_height_ext(text, 20, 280) + 30;
-	draw_set_colour(merge_color(c_white, c_blue, .5));
-	text = ("astreams:\n" + string(global.astreams));
-	draw_text_ext_transformed(_bx+320, _by, text, 20, 280, 1, 1, 0);
+	txt = _item_name(hovered_item)
+	if string_contains("/", txt)
+		txt = string_insert("\n", txt, string_last_pos("/", txt) + 1)
+	draw_set_colour(c_white)
+	draw_text_ext_transformed_colour(_bx, _by, txt, 20, 280, 1, 1, 0, c_white, c_white, c_lime, c_lime, 1)
+	_by += string_height_ext(txt, 10, 280) + 16
 }
-draw_set_colour(c_white);
-draw_set_alpha(1);
-//text = string_truncate_words(string_remove_newlines(text), 100);
+draw_set_colour(c_white)
+draw_set_alpha(1)

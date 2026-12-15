@@ -22,5 +22,8 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"mus_intro_ch5.ogg",
+  "tags":[
+    "TLDR_Music_Intro",
+  ],
   "volume":1.0,
 }

@@ -12,6 +12,9 @@ for (var i=0; i<array_length(_tex_groups_to_prefetch); i++){
 	}
 }
 
+// define audio labels
+event_user(1)
+
 // the instances you will be using no matter what
 instance_create(o_camera)
 instance_create(o_window)

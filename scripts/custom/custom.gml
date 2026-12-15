@@ -112,8 +112,10 @@ enum AUDIO {
  * @returns {id.Sound}
  */
 function audio_play(sound, loop = 0, gain = 1, pitch = 1, nonstack = false, type = AUDIO.SOUND, offset = 0) {
-	if is_string(sound)
-		sound = astream_create(sound);
+	//if is_string(sound)
+	//	sound = astream_create(sound);
+		
+	show_debug_message(string(sound))
 	
 	if nonstack && o_world.sound_on_frame == sound // exit if you're we are avoiding sound stacking
         return undefined;
@@ -458,6 +460,34 @@ function string_compare_alphabetically(a, b) {
 /// @returns {real}
 function snap(x, n) {
     return n * round(x / n);
+}
+
+/// @desc merge_color(), but with more colors. The first argument is the merge amount. EXAMPLE: merge_color_ext(3.2, c_red, c_orange, c_yellow, c_green, c_blue) would return a color between c_green and c_blue.
+/// @returns {color}
+function merge_color_ext(){
+	var point = argument[0] mod (argument_count - 1)
+	var col1 = 1 + floor(point);
+	var col2 = col1 + 1;
+	if col2 == argument_count col2 = 1;
+	return merge_color(argument[col1], argument[col2], frac(point));
+}
+
+/// @desc merge_color(), but the colors are mixed by being squared together.
+function merge_color_squared(col1, col2, amount) {
+	amount = clamp(amount, 0, 1)
+	var r = sqrt(lerp(sqr(color_get_red(col1)), sqr(color_get_red(col2)), amount))
+	var g = sqrt(lerp(sqr(color_get_green(col1)), sqr(color_get_green(col2)), amount))
+	var b = sqrt(lerp(sqr(color_get_blue(col1)), sqr(color_get_blue(col2)), amount))
+	return make_color_rgb(r, g, b)
+}
+
+/// @desc Combination of merge_color_squared() and merge_color_ext(). The first argument is the merge amount.
+function merge_color_squared_ext(){
+	var point = argument[0] mod (argument_count - 1)
+	var col1 = 1 + floor(point);
+	var col2 = col1 + 1;
+	if col2 == argument_count col2 = 1;
+	return merge_color_squared(argument[col1], argument[col2], frac(point));
 }
 
 /// @desc adds padding to the start of a string to reach desired length (e.g. 01 instead of 1)

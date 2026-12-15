@@ -22,5 +22,8 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"mus_defeat.ogg",
+  "tags":[
+    "TLDR_Music_DR",
+  ],
   "volume":1.0,
 }
