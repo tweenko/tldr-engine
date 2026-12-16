@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"astream",
+  "%Name":"oggstream",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"astream",
+  "name":"oggstream",
   "parent":{
     "name":"internal",
     "path":"folders/@Engine/scripts/systems/general/internal.yy",

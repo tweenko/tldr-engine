@@ -27,13 +27,11 @@ if keyboard_check(vk_control) {
 else {
 	can_do_anything = true;
 	if keyboard_check_pressed(vk_space) {
-		_see_astreams = !_see_astreams;
+		_see_oggstreams = !_see_oggstreams;
 	}
 	if keyboard_check_pressed(vk_alt) {
-		if is_string(_current_sound)
-			astream_destroy(_current_sound);
-		else if audio_is_playing(_current_sound)
-			audio_stop_sound(_current_sound);
+		if audio_playing(_current_sound)
+			audio_stop(_current_sound);
 		_current_sound = noone
 	}
 }

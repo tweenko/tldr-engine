@@ -112,10 +112,8 @@ enum AUDIO {
  * @returns {id.Sound}
  */
 function audio_play(sound, loop = 0, gain = 1, pitch = 1, nonstack = false, type = AUDIO.SOUND, offset = 0) {
-	//if is_string(sound)
-	//	sound = astream_create(sound);
-		
-	show_debug_message(string(sound))
+	if is_string(sound)
+		sound = oggstream_init(sound);
 	
 	if nonstack && o_world.sound_on_frame == sound // exit if you're we are avoiding sound stacking
         return undefined;
@@ -174,10 +172,25 @@ function audio_get_target_emitter(sound_type) {
     }
 }
 
-///@desc Creates a loaded stream of audio straight from "locale/sfx/..."
-function audio_create_loaded(name, ext = ".ogg") {
-	variable_instance_set(id, name, audio_create_stream(string("locale/sfx/{0}{1}", name, ext)))
+/// @desc Stop a sound regardless if it's standard audio or an oggstream audio.
+/// @arg {asset.gmaudio, string} sound_or_filepath
+function audio_stop(sound_or_filepath) {
+	if is_string(sound_or_filepath) and oggstream_get(sound_or_filepath) != undefined and audio_is_playing(oggstream_get(sound_or_filepath))
+		audio_stop_sound(oggstream_get(sound_or_filepath))
+	else if !is_string(sound_or_filepath) and audio_is_playing(sound_or_filepath)
+		audio_stop_sound(sound_or_filepath)
 }
+
+/// @desc Check if an audio is playing regardless if it's standard audio or an oggstream audio.
+/// @arg {asset.gmaudio, string} sound_or_filepath
+function audio_playing(sound_or_filepath) {
+	if is_string(sound_or_filepath) and oggstream_get(sound_or_filepath) != undefined and audio_is_playing(oggstream_get(sound_or_filepath))
+		return true
+	else if !is_string(sound_or_filepath) and audio_is_playing(sound_or_filepath)
+		return true
+	return false
+}
+
 function audio_sound_set_effect(effect, slot = 0){
 	o_world.bus_sfx.effects[slot] = effect;
 }

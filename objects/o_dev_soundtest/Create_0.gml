@@ -1,29 +1,24 @@
 // Inherit the parent event
 event_inherited();
 
-_saved_bgm_volume = o_world.volume_bgm
-if o_world.volume_bgm != 0 {
-	o_world.volume_bgm = 0
-	audio_emitter_gain(o_world.emitter_bgm, o_world.volume_bgm)
-	o_console.log_text($"BGM's volume set to {o_world.volume_bgm} because Sound Test was opened", c_orange)
-}
 _current_sound = noone
 _do_stop_sound_when_play_new_sound = true
 _play_pitch = 1
-_see_astreams = false
+_see_oggstreams = false
+
+__item_sound_playing = function(_item) {
+	return audio_playing(_item)
+	//return ((!is_string(_item) and audio_is_playing(_item)) or (is_string(_item) and audio_is_playing(asset_get_index(_item))))
+}
 
 var all_ogg_filepaths = __get_all_ogg_filepaths()
 item_list = audio_group_get_assets(audiogroup_default)
 item_list = array_concat(all_ogg_filepaths, item_list)
 
 _select = function(_item) {
-	if _do_stop_sound_when_play_new_sound {
-		if is_string(_current_sound)
-			astream_destroy(_current_sound);
-		else if audio_is_playing(_current_sound)
-			audio_stop_sound(_current_sound);
-		
-	}
+	if _do_stop_sound_when_play_new_sound
+	and __item_sound_playing(_current_sound)
+		audio_stop(_current_sound);
 	_current_sound = _item;
 	audio_play(_current_sound, undefined, undefined, _play_pitch);
 }
@@ -92,6 +87,6 @@ _hook_category_text_beforedraw = function(dl_name, yy) {
 }
 _hook_item_text_beforedraw = function(i_name, dl_name, yy) {
 	if !array_contains(item_blocked, i_name) and !array_contains(item_blocked, asset_get_index(i_name))
-	and astream_exists(i_name)
+	and __item_sound_playing(i_name)
 		draw_set_color(merge_color_squared(c_fuchsia, c_orange, .5));
 }

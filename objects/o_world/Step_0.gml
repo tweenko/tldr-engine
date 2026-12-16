@@ -1,5 +1,7 @@
 frames ++
 
+oggstream_clean()
+
 if instance_exists(o_dev_savewipe_prompt)
     exit;
 

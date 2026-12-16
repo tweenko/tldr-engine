@@ -67,6 +67,13 @@ function volume_get(type){
 
 /// @ignore
 ///@deprecated
+///@desc old method for loading audio streams. replaced by oggstream functions.
+function audio_create_loaded(name, ext = ".ogg") {
+	variable_instance_set(id, name, audio_create_stream(string("locale/sfx/{0}{1}", name, ext)))
+}
+
+/// @ignore
+///@deprecated
 /// useless. can be replaced with `instance_destroy`, as it already checks whether an object exists or not
 function instance_clean(inst) {
 	if instance_exists(inst)

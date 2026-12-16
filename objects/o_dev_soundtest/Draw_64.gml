@@ -7,14 +7,14 @@ var txt = ""
 draw_set_font(loc_font("main"))
 draw_set_color(c_white)
 
-if _see_astreams {
-	txt = ("astreams:\n" + string(global.astreams))
+if _see_oggstreams {
+	txt = ("global.oggstreams:\n" + string(ds_map_keys_to_array(global.oggstreams)))
 	draw_set_colour(merge_color(c_white, c_blue, .5))
 	draw_text_ext_transformed(_bx, _by, txt, 20, 280*2, .5, .5, 0)
 	_by += string_height_ext(txt, 10, 280*2) + 5
 }
 
-txt = "[SPACEBAR] to toggle the astream instance list."
+txt = "[SPACEBAR] to toggle viewing active oggstreams."
 +"\n[CTRL+UP] to pitch up played sounds."
 +"\n[CTRL+DOWN] to pitch down played sounds."
 +"\n[CTRL+SPACEBAR] to reset the pitch."
@@ -22,7 +22,7 @@ txt = "[SPACEBAR] to toggle the astream instance list."
 //+"\n[CTRL+ALT+PERIOD] to toggle stopping the last sound. (WARNING: LOUD)"
 draw_set_colour(merge_color(c_aqua, c_blue, .5))
 draw_text_transformed(_bx, _by, txt, 1, 1, 0)
-_by += string_height_ext(txt, 10, 280) + 16
+_by += string_height_ext(txt, 10, 280) + 26
 
 if (category < 0 or selection < 0 or category > array_length(display_list) - 1 or selection > array_length(display_list[category].items) - 1) exit
 var hovered_item = display_list[category].items[selection]

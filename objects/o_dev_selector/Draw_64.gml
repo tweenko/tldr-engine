@@ -19,8 +19,8 @@ for (var i = 0; i < array_length(display_list); i ++) {
         
         var i_name = _item_name(display_list[i].items[j]);
 		
-		for (var m = 0; m < array_length(global.audio_astream_valid_sound_filetypes); m++) {
-			if string_ends_with(i_name, global.audio_astream_valid_sound_filetypes[m])
+		for (var m = 0; m < array_length(global.ogg_valid_filetypes); m++) {
+			if string_ends_with(i_name, global.ogg_valid_filetypes[m])
 				i_name = string_replace(i_name, display_list[i].name, "");
 		}
 		
