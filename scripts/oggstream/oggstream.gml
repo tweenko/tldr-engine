@@ -1,15 +1,23 @@
 global.oggstreams = ds_map_create()
 
+///@desc Initializes the given ogg filepath as an actual sound. If the filepath is already initialized, this returns the existing sound instead.
+///@arg {string} _filepath ogg filepath
+/// @return {asset.gmaudio}
 function oggstream_init(_filepath) {
 	if !ds_map_exists(global.oggstreams, _filepath)
 		ds_map_set(global.oggstreams, _filepath, audio_create_stream(_filepath))
 	return oggstream_get(_filepath)
 }
 
+///@desc Get the existing sound from the given ogg filepath.
+///@arg {string} _filepath ogg filepath
+/// @return {asset.gmaudio}
 function oggstream_get(_filepath) {
 	return ds_map_find_value(global.oggstreams, _filepath)
 }
 
+///@desc Destroy the oggstream using the given ogg filepath, if it exists.
+///@arg {string} _filepath ogg filepath
 function oggstream_clear(_filepath) {
 	if ds_map_exists(global.oggstreams, _filepath) {
 		audio_destroy_stream(oggstream_get(_filepath))
@@ -17,15 +25,8 @@ function oggstream_clear(_filepath) {
 	}
 }
 
-// Function that o_world uses to clean up any oggstreams that have finished playing.
+///@desc Function that o_world uses to clean up any oggstreams that have finished playing.
 function oggstream_clean() {
-	//var size = ds_map_size(global.oggstreams) ;
-	//var key = ds_map_find_first(global.oggstreams);
-	//for (var i = 0; i < size; i++) {
-	//	if !audio_playing(key)
-	//		oggstream_clear(oggstream_get(key))
-	//	ds_map_find_next(global.oggstreams, key);
-	//}	
 	var fs = ds_map_keys_to_array(global.oggstreams)
 	for(var i = 0; i < array_length(fs); i++) {
 		if !audio_playing(fs[i])
@@ -33,7 +34,7 @@ function oggstream_clean() {
 	}
 }
 
-/// @desc Get all ogg filepaths, based on o_world astream config, and put them into an array. For sound test.
+/// @desc Get all ogg filepaths, based on o_world astream config, and put them into an array. Used by o_dev_soundtest.
 /// @returns {array}
 function __get_all_ogg_filepaths() {
 	var _files = [];
