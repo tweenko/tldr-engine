@@ -1713,7 +1713,6 @@
     {"id":{"name":"spr_ui_menu_weapon_sword","path":"sprites/spr_ui_menu_weapon_sword/spr_ui_menu_weapon_sword.yy",},},
     {"id":{"name":"spr_ui_misc_quit_en","path":"sprites/spr_ui_misc_quit_en/spr_ui_misc_quit_en.yy",},},
     {"id":{"name":"spr_ui_misc_quit_ja","path":"sprites/spr_ui_misc_quit_ja/spr_ui_misc_quit_ja.yy",},},
-    {"id":{"name":"spr_ui_music_icon","path":"sprites/spr_ui_music_icon/spr_ui_music_icon.yy",},},
     {"id":{"name":"spr_ui_noelle_head","path":"sprites/spr_ui_noelle_head/spr_ui_noelle_head.yy",},},
     {"id":{"name":"spr_ui_noelle_icon_hurt","path":"sprites/spr_ui_noelle_icon_hurt/spr_ui_noelle_icon_hurt.yy",},},
     {"id":{"name":"spr_ui_noelle_icon","path":"sprites/spr_ui_noelle_icon/spr_ui_noelle_icon.yy",},},
