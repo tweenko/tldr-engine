@@ -6,7 +6,7 @@ _do_stop_sound_when_play_new_sound = true
 _play_pitch = 1
 _see_oggstreams = false
 
-__item_sound_playing = function(_item) {
+audio_playing = function(_item) {
 	return audio_playing(_item)
 	//return ((!is_string(_item) and audio_is_playing(_item)) or (is_string(_item) and audio_is_playing(asset_get_index(_item))))
 }
@@ -17,7 +17,7 @@ item_list = array_concat(all_ogg_filepaths, item_list)
 
 _select = function(_item) {
 	if _do_stop_sound_when_play_new_sound
-	and __item_sound_playing(_current_sound)
+	and audio_playing(_current_sound)
 		audio_stop(_current_sound);
 	_current_sound = _item;
 	audio_play(_current_sound, undefined, undefined, _play_pitch);
@@ -74,8 +74,7 @@ item_blocked = []
 //
 // Also, we block any files that don't exists, if the item is a filename string.
 for (var i = 0; i < array_length(item_list); i ++) { 
-	if (!is_string(item_list[i]) and audio_is_playing(item_list[i]))
-	or (is_string(item_list[i]) and !file_exists(item_list[i]))
+	if audio_playing(item_list[i])
 		array_push(item_blocked, item_list[i])
 }
 
@@ -86,7 +85,9 @@ _hook_category_text_beforedraw = function(dl_name, yy) {
 		draw_sprite_ext(spr_ui_folder_icon, 0, 25 - 3, yy - scroll + 5, 1, 1, 0, draw_get_color(), draw_get_alpha());
 }
 _hook_item_text_beforedraw = function(i_name, dl_name, yy) {
-	if !array_contains(item_blocked, i_name) and !array_contains(item_blocked, asset_get_index(i_name))
-	and __item_sound_playing(i_name)
+	if !array_contains(item_blocked, i_name)
+	and !array_contains(item_blocked, asset_get_index(i_name))
+	and (audio_playing(dl_name + i_name) or audio_is_playing(asset_get_index(i_name)))
+	
 		draw_set_color(merge_color_squared(c_fuchsia, c_orange, .5));
 }

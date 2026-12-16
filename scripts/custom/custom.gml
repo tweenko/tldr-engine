@@ -172,7 +172,7 @@ function audio_get_target_emitter(sound_type) {
     }
 }
 
-/// @desc Stop a sound regardless if it's standard audio or an oggstream audio.
+/// @desc Stop a sound regardless of if it's standard audio or an oggstream audio.
 /// @arg {asset.gmaudio, string} sound_or_filepath
 function audio_stop(sound_or_filepath) {
 	if is_string(sound_or_filepath) and oggstream_get(sound_or_filepath) != undefined and audio_is_playing(oggstream_get(sound_or_filepath))
@@ -181,7 +181,7 @@ function audio_stop(sound_or_filepath) {
 		audio_stop_sound(sound_or_filepath)
 }
 
-/// @desc Check if an audio is playing regardless if it's standard audio or an oggstream audio.
+/// @desc Check if an audio is playing regardless of if it's standard audio or an oggstream audio.
 /// @arg {asset.gmaudio, string} sound_or_filepath
 function audio_playing(sound_or_filepath) {
 	if is_string(sound_or_filepath) and oggstream_get(sound_or_filepath) != undefined and audio_is_playing(oggstream_get(sound_or_filepath))
