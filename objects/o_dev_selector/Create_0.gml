@@ -2,6 +2,7 @@ selection = 0
 category = 0
 scroll = 0
 arrow_y = 0
+can_do_anything = true
 
 item_list = []
 item_blocked = []
@@ -16,6 +17,9 @@ last_search_input = "";
 
 global.console = true
 depth = DEPTH_UI.CONSOLE
+
+_hook_category_text_beforedraw = function(dl_name, yy) {}
+_hook_item_text_beforedraw = function(i_name, dl_name, yy) {}
 
 _select = function(_item) {}
 _item_name = function(_item) {

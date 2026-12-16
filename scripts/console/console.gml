@@ -50,7 +50,12 @@ function console_command_room_select() : console_command() constructor {
     name = "Open Room Select";
     desc = "Lets you select a room to be transported to instantly.";
     execute = function() {
-        instance_create(o_dev_roomselect)
+        var __s = o_dev_roomselect;
+        if !instance_exists(__s) {
+			if instance_exists(o_dev_selector)
+				instance_destroy(o_dev_selector);
+			instance_create(__s);
+		}
     };
 }
 console_command_register(console_command_room_select);
@@ -60,17 +65,42 @@ function console_command_party_select() : console_command() constructor {
     name = "Open Party Select";
     desc = "Lets you select the party members you desire to be part of your team.";
     execute = function() {
-        instance_create(o_dev_partyselect)
+        var __s = o_dev_partyselect;
+        if !instance_exists(__s) {
+			if instance_exists(o_dev_selector)
+				instance_destroy(o_dev_selector);
+			instance_create(__s);
+		}
     };
 }
 console_command_register(console_command_party_select);
+
+function console_command_sound_test() : console_command() constructor {
+    hotkey = ord("S");
+    name = "Open Sound Test";
+    desc = "Lets you preview all the sounds in the game or in the aud\ datafiles folder.";
+    execute = function() {
+		var __s = o_dev_soundtest;
+        if !instance_exists(__s) {
+			if instance_exists(o_dev_selector)
+				instance_destroy(o_dev_selector);
+			instance_create(__s);
+		}
+    };
+}
+console_command_register(console_command_sound_test);
 
 function console_command_enc_select() : console_command() constructor {
     hotkey = ord("E");
     name = "Open Encounter Select";
     desc = "Lets you initiate an encounter from the console instantly.";
     execute = function() {
-        instance_create(o_dev_encselect)
+        var __s = o_dev_encselect;
+        if !instance_exists(__s) {
+			if instance_exists(o_dev_selector)
+				instance_destroy(o_dev_selector);
+			instance_create(__s);
+		}
     };
 }
 console_command_register(console_command_enc_select);
@@ -80,7 +110,12 @@ function console_command_item_select() : console_command() constructor {
     name = "Open Item Select";
     desc = "Lets you manage inventory items.";
     execute = function() {
-        instance_create(o_dev_itemselect);
+        var __s = o_dev_itemselect;
+        if !instance_exists(__s) {
+			if instance_exists(o_dev_selector)
+				instance_destroy(o_dev_selector);
+			instance_create(__s);
+		}
     };
 }
 console_command_register(console_command_item_select);

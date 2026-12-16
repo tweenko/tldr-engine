@@ -2,6 +2,19 @@ randomize() // make every instance of the game randomized
 pal_swap_init_system(shd_pal_swapper) // load the palette swapper shader
 save_init()
 
+// prefetch texture groups
+var _tex_groups_to_prefetch = texturegroup_get_names()
+for (var i=0; i<array_length(_tex_groups_to_prefetch); i++){
+	var _tex_array = texturegroup_get_textures(_tex_groups_to_prefetch[i])
+	for (var j=0; j<array_length(_tex_array); j++){
+		if (texture_is_ready(_tex_array[j])) continue;
+		texture_prefetch(_tex_array[j])
+	}
+}
+
+// define audio labels
+event_user(1)
+
 // the instances you will be using no matter what
 instance_create(o_camera)
 instance_create(o_window)

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"oggstream",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"oggstream",
+  "parent":{
+    "name":"internal",
+    "path":"folders/@Engine/scripts/systems/general/internal.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

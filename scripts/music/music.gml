@@ -23,7 +23,7 @@ function music_slot_reset_all() {
 }
 
 /// @desc plays music using music control
-/// @arg {Asset.GMSound} _sound the sound to use as the music
+/// @arg {Asset.GMSound, string} _sound the sound to use as the music
 /// @arg {real} _slot the channel you'll be playing the music at
 function music_play(_sound, _slot, _loop = true, _gain = 1, _pitch = 1) {
 	if !instance_exists(o_dev_musiccontrol)

@@ -1,4 +1,4 @@
-if audio_exists(mus) 
+if is_string(mus) or audio_exists(mus) 
 	music_play(mus, slot, loop, gain, pitch)
-if mus == noone
+else
 	music_stop(slot)

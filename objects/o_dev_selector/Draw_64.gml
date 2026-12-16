@@ -7,7 +7,8 @@ for (var i = 0; i < array_length(display_list); i ++) {
         continue;
     
     draw_set_colour(merge_colour(display_list[i].color, c_white, .5))
-    draw_text_transformed_shadow(25, yy - scroll, $"{display_list[i].name}", 1, 1, 0, 2, c_black)
+    _hook_category_text_beforedraw(display_list[i].name, yy)
+	draw_text_transformed_shadow(25, yy - scroll, $"{display_list[i].name}", 1, 1, 0, 2, c_black)
     draw_set_colour(c_white)
     
     yy += 20
@@ -17,8 +18,15 @@ for (var i = 0; i < array_length(display_list); i ++) {
             arrow_y = yy + 5;
         
         var i_name = _item_name(display_list[i].items[j]);
+		
+		for (var m = 0; m < array_length(global.ogg_valid_filetypes); m++) {
+			if string_ends_with(i_name, global.ogg_valid_filetypes[m])
+				i_name = string_replace(i_name, display_list[i].name, "");
+		}
+		
         draw_set_colour(array_contains(item_blocked, display_list[i].items[j]) ? c_gray : c_white);
-        draw_text_highlighted(i_name, 35, yy - scroll, (selection == j && category == i && !search_mode));
+        _hook_item_text_beforedraw(i_name, display_list[i].name, yy)
+		draw_text_highlighted(i_name, 35, yy - scroll, (selection == j && category == i && !search_mode));
         draw_set_colour(c_white);
         
         // highlight overlap

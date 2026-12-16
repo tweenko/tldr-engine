@@ -1,0 +1,1 @@
+if (___mystream != -1 and !audio_is_playing(___mystream)) instance_destroy();
